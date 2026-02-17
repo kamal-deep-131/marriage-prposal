@@ -1,0 +1,429 @@
+/* ===== GLOBAL ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff5e6 0%, #ffe0cc 30%, #ffd4e8 70%, #fff0f5 100%);
+  padding: 30px 20px 60px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bg-pattern {
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(255,107,53,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(255,23,68,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 50% 20%, rgba(255,204,2,0.08) 0%, transparent 40%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ===== TITLE ===== */
+.title {
+  text-align: center; font-size: 2.6rem; color: #b71c1c;
+  margin-bottom: 6px; text-shadow: 2px 2px 4px rgba(183,28,28,0.15);
+  position: relative; z-index: 1;
+}
+.subtitle {
+  text-align: center; font-size: 1.1rem; color: #6d4c41;
+  margin-bottom: 35px; position: relative; z-index: 1;
+}
+
+/* ===== UPLOAD ===== */
+.upload-section {
+  display: flex; justify-content: center; gap: 40px;
+  flex-wrap: wrap; margin-bottom: 30px; position: relative; z-index: 1;
+}
+.upload-card { text-align: center; }
+.upload-card label {
+  display: block; margin-top: 10px; font-size: 1.1rem;
+  font-weight: 700; color: #c9a227; letter-spacing: 1px; text-transform: uppercase;
+}
+.upload-box {
+  width: 200px; height: 220px; border: 3px dashed #c9a227;
+  border-radius: 18px; display: flex; align-items: center;
+  justify-content: center; cursor: pointer; transition: all 0.3s ease;
+  overflow: hidden; background: rgba(255,255,255,0.7); backdrop-filter: blur(4px);
+}
+.upload-box:hover {
+  border-color: #ff6b35; background: rgba(255,255,255,0.9);
+  transform: scale(1.04); box-shadow: 0 8px 25px rgba(255,107,53,0.2);
+}
+.upload-box.has-image { border-style: solid; border-color: #c9a227; }
+.upload-box img { width: 100%; height: 100%; object-fit: cover; }
+.upload-placeholder {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 10px; color: #8d6e63; font-size: 0.95rem;
+}
+.upload-icon { font-size: 3rem; }
+
+/* ===== START SECTION ===== */
+.start-section {
+  text-align: center; margin-bottom: 20px; position: relative; z-index: 1;
+  animation: fadeInUp 0.6s ease-out;
+}
+.start-btn {
+  padding: 18px 50px; font-size: 1.3rem; font-weight: 700; color: white;
+  background: linear-gradient(135deg, #e65100, #ff6d00, #ff9100);
+  border: none; border-radius: 60px; cursor: pointer;
+  transition: all 0.3s ease; box-shadow: 0 6px 25px rgba(230,81,0,0.4);
+  letter-spacing: 1px; animation: pulseBtn 2s ease-in-out infinite;
+}
+.start-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 35px rgba(230,81,0,0.5);
+}
+@keyframes pulseBtn {
+  0%, 100% { box-shadow: 0 6px 25px rgba(230,81,0,0.4); }
+  50% { box-shadow: 0 6px 35px rgba(230,81,0,0.6), 0 0 60px rgba(255,109,0,0.2); }
+}
+.ai-note {
+  margin-top: 12px; font-size: 0.9rem; color: #8d6e63; font-style: italic;
+}
+
+/* ===== SCENE WRAPPER ===== */
+.scene-wrapper {
+  display: flex; flex-direction: column; align-items: center;
+  position: relative; z-index: 1; animation: fadeInUp 0.8s ease-out;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== NARRATION BAR ===== */
+.narration {
+  font-size: 1.2rem; color: #4e342e; margin-bottom: 12px;
+  text-align: center; padding: 12px 24px;
+  background: linear-gradient(135deg, rgba(255,248,225,0.95), rgba(255,243,224,0.95));
+  border-radius: 50px; border: 2px solid #c9a227;
+  box-shadow: 0 4px 15px rgba(201,162,39,0.2);
+  font-weight: 600; transition: all 0.5s ease;
+  max-width: 600px;
+}
+.narration .ai-badge {
+  display: inline-block; background: linear-gradient(135deg, #1565c0, #42a5f5);
+  color: white; font-size: 0.7rem; padding: 2px 8px; border-radius: 20px;
+  margin-right: 8px; font-weight: 700; vertical-align: middle;
+}
+.celebrate-text {
+  background: linear-gradient(135deg, rgba(255,235,59,0.95), rgba(255,193,7,0.95)) !important;
+  border-color: #ff6f00 !important;
+  font-size: 1.4rem !important;
+  animation: celebrateNarration 0.5s ease-in-out infinite alternate;
+}
+@keyframes celebrateNarration {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); }
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar {
+  width: 500px; max-width: 90vw; height: 6px; background: rgba(201,162,39,0.2);
+  border-radius: 3px; margin-bottom: 18px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, #ff6b35, #ff1744, #c9a227);
+  border-radius: 3px; transition: width 1s ease;
+}
+
+/* ===== WEDDING SCENE ===== */
+.wedding-scene {
+  position: relative; width: 720px; max-width: 95vw; height: 600px;
+  background: linear-gradient(180deg, #fff8e1 0%, #fff3e0 40%, #ffe0b2 70%, #d7ccc8 100%);
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 10px 40px rgba(183,28,28,0.15), 0 0 0 4px #c9a227, 0 0 0 8px rgba(201,162,39,0.3);
+}
+
+/* ===== MANDAP ===== */
+.mandap-top { position: absolute; top: 0; left: 0; width: 100%; z-index: 5; }
+.pillar {
+  position: absolute; bottom: 0; width: 35px; height: 100%; z-index: 2;
+  background: linear-gradient(90deg, #c9a227, #e6c84a, #c9a227); opacity: 0.6;
+}
+.pillar-left { left: 15px; border-radius: 10px 10px 0 0; }
+.pillar-right { right: 15px; border-radius: 10px 10px 0 0; }
+.pillar::after {
+  content: ''; position: absolute; top: 0; left: -8px; right: -8px; height: 25px;
+  background: linear-gradient(90deg, #c9a227, #f0d060, #c9a227); border-radius: 8px 8px 0 0;
+}
+.stage-floor {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 70px;
+  background: linear-gradient(0deg, #8d6e63, #a1887f); z-index: 3;
+  border-top: 4px solid #c9a227;
+}
+
+/* ===== COUPLE ===== */
+.couple-container {
+  position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: flex-end; gap: 0; z-index: 10;
+}
+.person {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+}
+.person-label {
+  margin-top: 4px; font-size: 0.85rem; font-weight: 700; color: #c9a227;
+  text-transform: uppercase; letter-spacing: 2px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+.hidden-person { opacity: 0; transform: scale(0.5); }
+
+/* Enter animations */
+.enter-left {
+  animation: slideInLeft 1.5s ease-out forwards;
+}
+.enter-right {
+  animation: slideInRight 1.5s ease-out forwards;
+}
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-200px) scale(0.7); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(200px) scale(0.7); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ===== PHOTO FRAMES ===== */
+.photo-frame {
+  width: 180px; height: 230px; border-radius: 50% 50% 10px 10px;
+  overflow: hidden; border: 5px solid #c9a227;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25), inset 0 0 20px rgba(201,162,39,0.2);
+  position: relative; z-index: 5;
+}
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.groom-frame { border-color: #c9a227; }
+.bride-frame { border-color: #e91e63; }
+
+.celebrate-glow {
+  animation: celebrateGlow 1s ease-in-out infinite alternate;
+}
+@keyframes celebrateGlow {
+  from { box-shadow: 0 6px 20px rgba(0,0,0,0.25), 0 0 15px rgba(255,215,0,0.4); }
+  to { box-shadow: 0 6px 30px rgba(0,0,0,0.3), 0 0 40px rgba(255,215,0,0.7), 0 0 60px rgba(255,107,53,0.3); }
+}
+
+/* ===== NECK MALA (worn on person) ===== */
+.neck-mala {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  z-index: 20; pointer-events: none;
+}
+.neck-mala-appear {
+  animation: malaAppearOnNeck 1s ease-out forwards;
+}
+@keyframes malaAppearOnNeck {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-40px) scale(0.5); }
+  60% { opacity: 1; transform: translateX(-50%) translateY(5px) scale(1.05); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+.worn-mala { filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.2)); }
+
+/* ===== FLOATING MALAS (from sky) ===== */
+.floating-mala {
+  position: absolute; z-index: 30;
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+}
+.floating-mala-left { left: 25%; top: 20%; }
+.floating-mala-right { right: 25%; top: 20%; }
+
+.mala-descend {
+  animation: malaFromSky 1.8s ease-out forwards;
+}
+@keyframes malaFromSky {
+  0% { opacity: 0; transform: translateY(-200px) rotate(-30deg) scale(0.3); }
+  40% { opacity: 1; }
+  70% { transform: translateY(10px) rotate(5deg) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+/* ===== MALAS IN HANDS ===== */
+.hand-mala {
+  position: absolute; z-index: 30;
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+}
+.hand-mala-groom {
+  left: 22%; bottom: 220px;
+}
+.hand-mala-bride {
+  right: 22%; bottom: 220px;
+}
+
+.mala-to-hand-left {
+  animation: malaToHandL 1.5s ease-in-out forwards;
+}
+@keyframes malaToHandL {
+  0% { left: 25%; top: 20%; opacity: 1; }
+  100% { left: 22%; top: auto; bottom: 220px; opacity: 1; transform: rotate(0deg); }
+}
+.mala-to-hand-right {
+  animation: malaToHandR 1.5s ease-in-out forwards;
+}
+@keyframes malaToHandR {
+  0% { right: 25%; top: 20%; opacity: 1; }
+  100% { right: 22%; top: auto; bottom: 220px; opacity: 1; transform: rotate(0deg); }
+}
+
+/* ===== GROOM GIVING MALA TO BRIDE ===== */
+.groom-giving-mala {
+  left: 22%; bottom: 220px;
+  animation: groomGivesMala 2.2s ease-in-out forwards;
+}
+@keyframes groomGivesMala {
+  0% { left: 22%; bottom: 220px; transform: rotate(0deg) scale(1); }
+  30% { left: 22%; bottom: 300px; transform: rotate(-10deg) scale(1.1); }
+  60% { left: 42%; bottom: 320px; transform: rotate(5deg) scale(1.15); }
+  85% { left: 52%; bottom: 280px; transform: rotate(0deg) scale(1.05); }
+  100% { left: 50%; bottom: 250px; transform: rotate(0deg) scale(0.3); opacity: 0; }
+}
+
+/* ===== BRIDE GIVING MALA TO GROOM ===== */
+.bride-giving-mala {
+  right: 22%; bottom: 220px;
+  animation: brideGivesMala 2.2s ease-in-out forwards;
+}
+@keyframes brideGivesMala {
+  0% { right: 22%; bottom: 220px; transform: rotate(0deg) scale(1); }
+  30% { right: 22%; bottom: 300px; transform: rotate(10deg) scale(1.1); }
+  60% { right: 42%; bottom: 320px; transform: rotate(-5deg) scale(1.15); }
+  85% { right: 52%; bottom: 280px; transform: rotate(0deg) scale(1.05); }
+  100% { right: 50%; bottom: 250px; transform: rotate(0deg) scale(0.3); opacity: 0; }
+}
+
+/* ===== CENTER DECOR ===== */
+.center-decor {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; margin: 0 -20px; z-index: 20; align-self: center;
+}
+.heart-pulse {
+  font-size: 2.5rem;
+  animation: heartBeat 1.2s ease-in-out infinite;
+}
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+.om {
+  font-size: 1.5rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ===== AGNI ===== */
+.agni {
+  position: absolute; bottom: 80px; left: 50%;
+  transform: translateX(-50%); text-align: center; z-index: 4;
+}
+.fire {
+  font-size: 2.5rem;
+  animation: flicker 0.5s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  0% { transform: scale(1) rotate(-3deg); opacity: 0.8; }
+  100% { transform: scale(1.15) rotate(3deg); opacity: 1; }
+}
+.fire-label {
+  font-size: 0.7rem; color: #bf360c; font-weight: 600;
+  letter-spacing: 1px; margin-top: 2px;
+}
+
+/* ===== FLOWER PARTICLES ===== */
+.flower-particles {
+  position: absolute; inset: 0; pointer-events: none; z-index: 25; overflow: hidden;
+}
+.petal {
+  position: absolute; top: -30px;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+  100% { transform: translateY(620px) rotate(360deg) translateX(40px); opacity: 0.3; }
+}
+
+/* ===== BOTTOM FLOWERS ===== */
+.bottom-flowers {
+  position: absolute; bottom: 10px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 6px; z-index: 8;
+}
+.floor-flower {
+  font-size: 1.3rem;
+  animation: bloomFloor 2s ease-in-out infinite alternate;
+}
+.floor-flower:nth-child(odd) { animation-delay: 0.5s; }
+@keyframes bloomFloor {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.2); }
+}
+
+/* ===== CELEBRATE BANNER ===== */
+.celebrate-banner {
+  position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%);
+  z-index: 50; text-align: center;
+  animation: bannerIn 0.8s ease-out forwards;
+}
+.celebrate-banner span:first-child {
+  display: block; font-size: 2.2rem; font-weight: 900;
+  color: #b71c1c;
+  text-shadow: 2px 2px 0 #c9a227, -1px -1px 0 #c9a227, 0 4px 15px rgba(183,28,28,0.3);
+  background: rgba(255,248,225,0.9);
+  padding: 12px 30px; border-radius: 16px;
+  border: 3px solid #c9a227;
+  animation: bannerPulse 1s ease-in-out infinite alternate;
+}
+.english-sub {
+  display: block; font-size: 1rem; color: #6d4c41;
+  margin-top: 6px; font-weight: 600;
+}
+@keyframes bannerIn {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(-10deg); }
+  60% { transform: translate(-50%, -50%) scale(1.1) rotate(2deg); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+}
+@keyframes bannerPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+/* ===== BUTTONS ===== */
+.btn-group {
+  display: flex; gap: 15px; margin-top: 25px; flex-wrap: wrap; justify-content: center;
+}
+.reset-btn, .replay-btn {
+  padding: 14px 36px; font-size: 1.1rem; font-weight: 700; color: white;
+  border: none; border-radius: 50px; cursor: pointer;
+  transition: all 0.3s ease; letter-spacing: 1px;
+}
+.reset-btn {
+  background: linear-gradient(135deg, #b71c1c, #e53935);
+  box-shadow: 0 4px 15px rgba(183,28,28,0.3);
+}
+.reset-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(183,28,28,0.4);
+}
+.replay-btn {
+  background: linear-gradient(135deg, #1565c0, #42a5f5);
+  box-shadow: 0 4px 15px rgba(21,101,192,0.3);
+}
+.replay-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(21,101,192,0.4);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .title { font-size: 1.7rem; }
+  .upload-section { gap: 20px; }
+  .upload-box { width: 150px; height: 170px; }
+  .wedding-scene { height: 500px; }
+  .photo-frame { width: 130px; height: 170px; }
+  .narration { font-size: 1rem; padding: 10px 16px; }
+  .start-btn { font-size: 1.1rem; padding: 14px 35px; }
+  .celebrate-banner span:first-child { font-size: 1.5rem; }
+}
